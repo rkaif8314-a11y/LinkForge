@@ -17,9 +17,9 @@ A milestone is complete only after its real behavior is tested on supported desk
 - [ ] Reduced-motion, keyboard, and mobile checks.
 
 ## M2 — ZIP and image tools
-- [ ] ZIP creation from selected files.
-- [ ] ZIP content listing before extraction.
-- [ ] Safe extraction with path, entry-count, and expanded-size limits.
+- [x] ZIP creation from selected files (browser-local JSZip engine).
+- [x] ZIP content listing before extraction.
+- [x] Selective extraction with path, symlink, entry-count, per-file, expanded-size, and compression-ratio checks (metadata checks are best-effort).
 - [ ] Image resize, crop, rotate, compression, and PNG/JPEG/WebP conversion.
 - [ ] Metadata inspection/removal and before/after comparison.
 - [ ] Real-file, malformed-file, and limit tests.
