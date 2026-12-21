@@ -53,14 +53,14 @@ export function ZipArchiveStudio() {
       if (file.size > MAX_TOTAL_SIZE) throw new Error("ZIP file exceeds the 250 MB input limit.");
       const loaded = await JSZip.loadAsync(file, { checkCRC32: false, createFolders: false });
       const found = Object.entries(loaded.files).map(([entryName, item]) => {
-        const internal = item as JSZip.JSZipObject & { _data?: { uncompressedSize?: number; compressedSize?: number }; unixPermissions?: number | string };
+        const internal = item as JSZip.JSZipObject & { _data?: { uncompressedSize?: number; compressedSize?: number }; unixPermissions?: number | string; unsafeOriginalName?: string };
         const size = internal._data?.uncompressedSize ?? 0;
         const compressed = internal._data?.compressedSize ?? 0;
         const mode = typeof internal.unixPermissions === "string" ? Number.parseInt(internal.unixPermissions, 8) : internal.unixPermissions;
         const symlink = typeof mode === "number" && (mode & 0o170000) === 0o120000;
         const bombRatio = size > 1024 * 1024 && compressed > 0 && size / compressed > 200;
         return { name: entryName, size, compressed, directory: item.dir,
-          unsafe: !safePath(entryName) || symlink || size > MAX_FILE_SIZE || bombRatio };
+          unsafe: !safePath(entryName) || (internal.unsafeOriginalName ? !safePath(internal.unsafeOriginalName) : false) || symlink || size > MAX_FILE_SIZE || bombRatio };
       }).filter((entry) => entry.name);
       if (found.length > MAX_FILES) throw new Error("Archive contains more than 500 entries.");
       if (found.reduce((sum, item) => sum + item.size, 0) > MAX_TOTAL_SIZE) throw new Error("Expanded archive exceeds the 250 MB safety limit.");
