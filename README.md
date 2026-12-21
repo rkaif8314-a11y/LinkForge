@@ -24,14 +24,14 @@ LinkForge is a free, open-source, privacy-first file workspace for downloading p
 | Next.js application shell | Initial milestone |
 | Modern / Classic theme system | Initial milestone |
 | Local file intake and file-type suggestions | Initial milestone |
-| ZIP creation and extraction | Planned; not yet implemented |
+| ZIP creation and selective extraction | Implemented in browser; ZIP only, with documented safety limits |
 | Image tools | Planned; not yet implemented |
 | PDF Studio | Planned; not yet implemented |
 | URL downloader | Planned; not yet implemented |
 | Audio / video tools | Planned; not yet implemented |
 | Optional on-device AI | Research / planned |
 
-The homepage's local file intake does not upload files. At this stage it inspects file names and browser-provided metadata only; it does not claim to process or convert the selected files.
+The ZIP & Archive Manager at `/tools/zip-archive` creates ZIPs from local files, lists entries in uploaded ZIPs, and exports selected safe entries as a new ZIP. It runs in the browser and does not upload files. ZIP encryption and RAR/7Z are not supported. Archive metadata safety checks are best-effort, so users should not open untrusted archives.\n\nThe homepage's local file intake does not upload files. At this stage it inspects file names and browser-provided metadata only; it does not claim to process or convert the selected files.
 
 ## Technology direction
 
