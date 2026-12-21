@@ -14,7 +14,7 @@ export function ThemeControls() {
           aria-pressed={style === "modern"}
           onClick={() => setStyle("modern")}
         >
-          Modern
+          3D Modern
         </button>
         <button
           type="button"
