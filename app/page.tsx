@@ -3,22 +3,28 @@ import { FileDropzone } from "@/components/file-dropzone";
 import { ToolCard } from "@/components/tool-card";
 
 const tools = [
-  { number: "01", title: "Image Studio", description: "Resize, crop, compress and convert images while keeping originals untouched.", icon: "▧" },
-  { number: "02", title: "PDF Studio", description: "Organise pages, merge documents, add annotations and export clean copies.", icon: "▤" },
-  { number: "03", title: "ZIP & Archive", description: "Create ZIP files and inspect or extract selected entries locally.", icon: "▣", href: "/tools/zip-archive", status: "available" as const },
-  { number: "04", title: "URL Downloader", description: "Fetch direct public file links and sources that permit downloading.", icon: "↧" },
-  { number: "05", title: "Audio & Video", description: "Trim, convert, compress and extract media with clear device limits.", icon: "▷" },
-  { number: "06", title: "AI Enhance", description: "Optional on-device enhancement, only when a suitable model is available.", icon: "✳" },
+  { number: "01", title: "URL Downloader", description: "Fetch direct public file links and sources that explicitly permit downloading.", icon: "↧" },
+  { number: "02", title: "Image Studio", description: "Resize, rotate, compress and convert images locally on your device.", icon: "▧" },
+  { number: "03", title: "PDF Studio", description: "Merge documents, organise pages and export clean PDF copies.", icon: "▤" },
+  { number: "04", title: "ZIP & Archive Manager", description: "Create ZIP archives and inspect or extract selected entries locally.", icon: "▣", href: "/tools/zip-archive", status: "available" as const },
+  { number: "05", title: "Audio & Video Studio", description: "Inspect, trim and transform media with clear browser capability limits.", icon: "▷" },
+  { number: "06", title: "AI File Assistant", description: "Optional local-first assistance. Core file tools never require an AI API.", icon: "✳" },
 ];
 
 export default function HomePage() {
   return <>
     <section className="hero-section page-container">
       <div className="hero-copy">
-        <div className="hero-kicker"><span className="pulse-dot" /> THE OPEN FILE WORKSPACE</div>
-        <h1>Every file has<br /><span>a way forward.</span></h1>
-        <p className="hero-description">Download what you have the right to use. Transform what you already have. One calm, capable workspace — free and open source.</p>
-        <div className="hero-actions"><a className="button button-primary" href="#workspace">Open your workspace <span aria-hidden="true">↓</span></a><Link className="button button-quiet" href="/tools">Explore tools <span aria-hidden="true">↗</span></Link></div>
+        <div className="hero-badges">
+          <span className="hero-badge hero-badge-mint">100% Free · MIT Open Source</span>
+          <span className="hero-badge">No Login · Zero Tracking · On-Device Processing</span>
+        </div>
+        <h1>One link. Every file.<br /><span>Infinite possibilities.</span></h1>
+        <p className="hero-description">Bring a local file or a public link into one focused workspace. Your files stay on your device whenever possible — no accounts, no hidden uploads, no artificial paywalls.</p>
+        <div className="hero-actions">
+          <a className="button button-primary" href="#workspace">Open your workspace <span aria-hidden="true">↓</span></a>
+          <Link className="button button-quiet" href="/tools">Explore all tools <span aria-hidden="true">↗</span></Link>
+        </div>
         <div className="trust-row"><span><i aria-hidden="true">✓</i> No account</span><span><i aria-hidden="true">✓</i> Local-first</span><span><i aria-hidden="true">✓</i> Open source</span></div>
       </div>
       <div className="hero-art" aria-hidden="true">
@@ -30,11 +36,11 @@ export default function HomePage() {
       </div>
     </section>
     <section className="page-container workspace-section" id="workspace">
-      <div className="section-heading"><div><p className="eyebrow">START WITH A FILE</p><h2>Your files. Your device. Your choice.</h2></div><span className="section-aside">No upload · No sign-up</span></div>
+      <div className="section-heading"><div><p className="eyebrow">START WITH A FILE</p><h2>Your files. Your device. Your choice.</h2><p className="section-description">Drop a file to identify its type and see the relevant workspace.</p></div><span className="section-aside">No upload · No sign-up</span></div>
       <FileDropzone />
     </section>
     <section className="page-container tools-section" id="tools">
-      <div className="section-heading"><div><p className="eyebrow">THE TOOLBOX</p><h2>One workspace. Many possibilities.</h2><p className="section-description">Each tool gets its own focused workspace. New capabilities appear only when they are genuinely working.</p></div><Link className="section-link" href="/tools">View roadmap <span aria-hidden="true">↗</span></Link></div>
+      <div className="section-heading"><div><p className="eyebrow">ALL STUDIOS & UTILITIES</p><h2>One workspace. Many possibilities.</h2><p className="section-description">Tools appear as available only when their working implementation is in the repository.</p></div><Link className="section-link" href="/tools">View tool directory <span aria-hidden="true">↗</span></Link></div>
       <div className="tool-grid">{tools.map((tool) => <ToolCard key={tool.number} {...tool} />)}</div>
     </section>
     <section className="how-section" id="how-it-works"><div className="page-container how-inner">
@@ -45,5 +51,10 @@ export default function HomePage() {
         <article><span>03</span><div><h3>Keep the result</h3><p>Download a new output. Your original stays unchanged.</p></div></article>
       </div>
     </div></section>
+    <section className="page-container principles-row">
+      <article><span>◈</span><h3>Privacy by architecture</h3><p>Local tools process files in your browser. No required cloud storage or telemetry.</p></article>
+      <article><span>⚖</span><h3>Honest boundaries</h3><p>Only direct public links and permitted sources. No bypassing logins, DRM or paywalls.</p></article>
+      <article><span>⌘</span><h3>Open source</h3><p>Free to inspect, self-host and improve. No subscriptions, ads or surprise charges.</p></article>
+    </section>
   </>;
 }
