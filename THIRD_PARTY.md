@@ -8,12 +8,12 @@ This file tracks direct dependencies and material processing engines. Verify the
 | --- | --- | --- | --- |
 | next | App Router framework | MIT | Planned in initial scaffold |
 | react / react-dom | UI runtime | MIT | Planned in initial scaffold |
-| tailwindcss | Utility styling | MIT | Planned in initial scaffold |
+| tailwindcss | Utility styling | MIT | In use |
 | @tailwindcss/postcss | Tailwind PostCSS integration | MIT | Planned in initial scaffold |
 | typescript | Static type checking | Apache-2.0 | Planned in initial scaffold |
 | eslint / eslint-config-next | Linting | MIT | Planned in initial scaffold |
 
-## Evaluated for future tools
+| jszip | Browser-local ZIP creation and archive reading | MIT | Added for ZIP & Archive Manager; verify transitive notices at release |\n\n## Evaluated for future tools
 
 | Library | Intended use | Notes |
 | --- | --- | --- |
