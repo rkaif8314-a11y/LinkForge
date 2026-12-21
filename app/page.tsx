@@ -5,7 +5,7 @@ import { ToolCard } from "@/components/tool-card";
 const tools = [
   { number: "01", title: "Image Studio", description: "Resize, crop, compress and convert images while keeping originals untouched.", icon: "▧" },
   { number: "02", title: "PDF Studio", description: "Organise pages, merge documents, add annotations and export clean copies.", icon: "▤" },
-  { number: "03", title: "ZIP & Archive", description: "Create archives and inspect contents before extracting selected files.", icon: "▣" },
+  { number: "03", title: "ZIP & Archive", description: "Create ZIP files and inspect or extract selected entries locally.", icon: "▣", href: "/tools/zip-archive", status: "available" as const },
   { number: "04", title: "URL Downloader", description: "Fetch direct public file links and sources that permit downloading.", icon: "↧" },
   { number: "05", title: "Audio & Video", description: "Trim, convert, compress and extract media with clear device limits.", icon: "▷" },
   { number: "06", title: "AI Enhance", description: "Optional on-device enhancement, only when a suitable model is available.", icon: "✳" },
