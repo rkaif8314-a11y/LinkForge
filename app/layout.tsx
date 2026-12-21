@@ -8,7 +8,6 @@ export const metadata: Metadata = {
   title: { default: "LinkForge — One link. Every file.", template: "%s · LinkForge" },
   description: "A free, open-source, privacy-first workspace for permitted downloads and browser-based file tools.",
   applicationName: "LinkForge",
-  metadataBase: new URL("https://github.com/rkaif8314-a11y/LinkForge"),
   robots: { index: true, follow: true },
 };
 
